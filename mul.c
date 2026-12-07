@@ -22,6 +22,35 @@ int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N]);
 char mul_submit_desc[] = "Multiply submission";
 void mul_submit(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
+    int i, j, k, ii, kk;
+    int a;
+    int s0, s1, s2, s3, s4, s5, s6, s7;
+
+    for (i = 0; i < N; i++)
+        for (j = 0; j < N; j++)
+            C[i][j] = 0;
+
+    for (i = 0; i < N; i += 8) {
+        for (k = 0; k < M; k += 8) {
+            for (j = 0; j < N; j += 8) {
+                for (ii = i; ii < i + 8; ii++) {
+                    s0 = 0; s1 = 0; s2 = 0; s3 = 0;
+                    s4 = 0; s5 = 0; s6 = 0; s7 = 0;
+                    for (kk = k; kk < k + 8; kk++) {
+                        a = A[ii][kk];
+                        s0 += a * B[kk][j];     s1 += a * B[kk][j + 1];
+                        s2 += a * B[kk][j + 2]; s3 += a * B[kk][j + 3];
+                        s4 += a * B[kk][j + 4]; s5 += a * B[kk][j + 5];
+                        s6 += a * B[kk][j + 6]; s7 += a * B[kk][j + 7];
+                    }
+                    C[ii][j] += s0;     C[ii][j + 1] += s1;
+                    C[ii][j + 2] += s2; C[ii][j + 3] += s3;
+                    C[ii][j + 4] += s4; C[ii][j + 5] += s5;
+                    C[ii][j + 6] += s6; C[ii][j + 7] += s7;
+                }
+            }
+        }
+    }
 }
 
 /*
